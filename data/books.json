@@ -1,1 +1,56 @@
-stores books and who borrowed them
+[
+    {
+        "id": 1,
+        "title": "Atomic Habits",
+        "author": "James Clear",
+        "category": "Self Help",
+        "year": 2018,
+        "copies": 3,
+        "description": "Small changes that lead to remarkable results."
+    },
+    {
+        "id": 2,
+        "title": "The Alchemist",
+        "author": "Paulo Coelho",
+        "category": "Fiction",
+        "year": 1988,
+        "copies": 2,
+        "description": "A shepherd's journey to follow his dreams."
+    },
+    {
+        "id": 3,
+        "title": "Clean Code",
+        "author": "Robert C. Martin",
+        "category": "Technology",
+        "year": 2008,
+        "copies": 0,
+        "description": "A handbook of writing clean, readable software."
+    },
+    {
+        "id": 4,
+        "title": "Sapiens",
+        "author": "Yuval Noah Harari",
+        "category": "History",
+        "year": 2011,
+        "copies": 4,
+        "description": "A brief history of humankind."
+    },
+    {
+        "id": 5,
+        "title": "JavaScript: The Good Parts",
+        "author": "Douglas Crockford",
+        "category": "Technology",
+        "year": 2008,
+        "copies": 1,
+        "description": "The best features of JavaScript explained."
+    },
+    {
+        "id": 6,
+        "title": "Wings of Fire",
+        "author": "A. P. J. Abdul Kalam",
+        "category": "Biography",
+        "year": 1999,
+        "copies": 5,
+        "description": "The autobiography of India's Missile Man."
+    }
+]

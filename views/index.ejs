@@ -1,0 +1,369 @@
+<%- include('partials/header', { title: 'Home' }) %>
+
+<main>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero">
+        <div class="container hero-inner">
+            <span class="hero-badge">✨ Your digital library</span>
+            <h1>Discover, Borrow &amp; <br>Track Your <span class="highlight">Favourite Books</span></h1>
+            <p>A simple way to browse our collection, borrow books in one click,
+                and keep a complete history of everything you have read.</p>
+
+            <div class="hero-buttons">
+                <a href="/books" class="btn btn-primary">Browse Books</a>
+                <a href="/signup" class="btn btn-outline">Create Account</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== STATS ========== -->
+    <section class="container stats reveal">
+        <div class="stat">
+            <h2><span class="counter" data-target="500">0</span>+</h2>
+            <p>Books</p>
+        </div>
+        <div class="stat">
+            <h2><span class="counter" data-target="120">0</span>+</h2>
+            <p>Members</p>
+        </div>
+        <div class="stat">
+            <h2><span class="counter" data-target="25">0</span></h2>
+            <p>Categories</p>
+        </div>
+        <div class="stat">
+            <h2><span class="counter" data-target="1000">0</span>+</h2>
+            <p>Books Borrowed</p>
+        </div>
+    </section>
+
+    <!-- ========== FEATURES ========== -->
+    <section class="container section">
+        <div class="section-head reveal">
+            <h2>Everything you need</h2>
+            <p>Simple tools to manage your reading life</p>
+        </div>
+
+        <div class="features">
+            <div class="feature-card reveal">
+                <div class="icon">📖</div>
+                <h3>Browse Books</h3>
+                <p>Explore the full collection with title, author and availability.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="icon">🔄</div>
+                <h3>Borrow &amp; Return</h3>
+                <p>Borrow a book with one click and return it whenever you finish.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="icon">📊</div>
+                <h3>Your Dashboard</h3>
+                <p>See your borrowed books, history and personal details in one place.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="icon">🔒</div>
+                <h3>Secure Account</h3>
+                <p>Passwords are encrypted and your login is protected with tokens.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== HOW IT WORKS ========== -->
+    <section class="steps-section">
+        <div class="container">
+            <div class="section-head reveal">
+                <h2>How it works</h2>
+                <p>Get started in three easy steps</p>
+            </div>
+
+            <div class="steps">
+                <div class="step reveal">
+                    <div class="step-number">1</div>
+                    <h3>Create an account</h3>
+                    <p>Sign up for free with your name and email.</p>
+                </div>
+                <div class="step reveal">
+                    <div class="step-number">2</div>
+                    <h3>Pick a book</h3>
+                    <p>Browse the library and borrow what you like.</p>
+                </div>
+                <div class="step reveal">
+                    <div class="step-number">3</div>
+                    <h3>Track your reading</h3>
+                    <p>Check your dashboard and return books anytime.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CALL TO ACTION ========== -->
+    <section class="container section">
+        <div class="cta reveal">
+            <h2>Ready to start reading?</h2>
+            <p>Join the library today and borrow your first book.</p>
+            <a href="/signup" class="btn btn-primary cta-btn">Get Started</a>
+        </div>
+    </section>
+
+</main>
+
+<!-- Internal CSS for this page -->
+<style>
+    /* ---------- Hero ---------- */
+    .hero {
+        background: linear-gradient(135deg, #0f172a 0%, #312e81 55%, #4f46e5 100%);
+        color: var(--white);
+        text-align: center;
+        padding: 110px 0 130px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* decorative glowing circles */
+    .hero::before,
+    .hero::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(245, 158, 11, 0.15);
+    }
+
+    .hero::before {
+        width: 350px;
+        height: 350px;
+        top: -120px;
+        left: -100px;
+    }
+
+    .hero::after {
+        width: 450px;
+        height: 450px;
+        bottom: -200px;
+        right: -120px;
+        background: rgba(255, 255, 255, 0.07);
+    }
+
+    .hero-inner {
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.12);
+        padding: 6px 18px;
+        border-radius: 50px;
+        font-size: 14px;
+        margin-bottom: 22px;
+    }
+
+    .hero h1 {
+        font-size: clamp(34px, 6vw, 58px);
+        line-height: 1.15;
+        font-weight: 800;
+    }
+
+    .highlight {
+        color: var(--accent);
+    }
+
+    .hero p {
+        max-width: 580px;
+        margin: 22px auto 34px;
+        color: #cbd5e1;
+        font-size: 18px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    /* ---------- Stats ---------- */
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 20px;
+        background: var(--white);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 30px;
+        margin-top: -60px;
+        position: relative;
+        z-index: 2;
+        text-align: center;
+    }
+
+    .stat h2 {
+        font-size: 36px;
+        color: var(--primary);
+    }
+
+    .stat p {
+        color: var(--muted);
+        font-weight: 500;
+    }
+
+    /* ---------- Sections ---------- */
+    .section {
+        padding-top: 80px;
+        padding-bottom: 20px;
+    }
+
+    .section-head {
+        text-align: center;
+        margin-bottom: 45px;
+    }
+
+    .section-head h2 {
+        font-size: 34px;
+        color: var(--dark);
+    }
+
+    .section-head p {
+        color: var(--muted);
+    }
+
+    /* ---------- Feature cards ---------- */
+    .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 24px;
+    }
+
+    .feature-card {
+        background: var(--white);
+        padding: 32px 26px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        text-align: center;
+        transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow);
+        border-color: var(--primary);
+    }
+
+    .feature-card .icon {
+        font-size: 38px;
+        width: 72px;
+        height: 72px;
+        line-height: 72px;
+        margin: 0 auto 16px;
+        background: #eef2ff;
+        border-radius: 50%;
+    }
+
+    .feature-card h3 {
+        color: var(--dark);
+        margin-bottom: 8px;
+    }
+
+    .feature-card p {
+        color: var(--muted);
+        font-size: 15px;
+    }
+
+    /* ---------- How it works ---------- */
+    .steps-section {
+        background: #eef2ff;
+        margin-top: 70px;
+        padding: 80px 0;
+    }
+
+    .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 30px;
+        text-align: center;
+    }
+
+    .step-number {
+        width: 56px;
+        height: 56px;
+        line-height: 56px;
+        margin: 0 auto 14px;
+        border-radius: 50%;
+        background: var(--primary);
+        color: var(--white);
+        font-size: 22px;
+        font-weight: 700;
+    }
+
+    .step h3 {
+        color: var(--dark);
+        margin-bottom: 6px;
+    }
+
+    .step p {
+        color: var(--muted);
+    }
+
+    /* ---------- Call to action ---------- */
+    .cta {
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        color: var(--white);
+        text-align: center;
+        padding: 60px 24px;
+        border-radius: var(--radius);
+        margin-bottom: 40px;
+    }
+
+    .cta h2 {
+        font-size: 32px;
+    }
+
+    .cta p {
+        margin: 10px 0 26px;
+        color: #e0e7ff;
+    }
+
+    .cta-btn {
+        background: var(--white);
+        color: var(--primary);
+        box-shadow: none;
+    }
+
+    .cta-btn:hover {
+        background: #f1f5f9;
+    }
+</style>
+
+<!-- Internal JS for this page -->
+<script>
+    // Animated number counters (count up from 0 when visible)
+    const counters = document.querySelectorAll('.counter');
+
+    function runCounter(el) {
+        const target = Number(el.dataset.target);
+        const duration = 1500;                 // milliseconds
+        const startTime = performance.now();
+
+        function update(now) {
+            const progress = Math.min((now - startTime) / duration, 1);
+            el.textContent = Math.floor(progress * target);
+            if (progress < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+    }
+
+    const counterObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                runCounter(entry.target);
+                observer.unobserve(entry.target);   // run only once
+            }
+        });
+    }, { threshold: 0.5 });
+
+    counters.forEach(counter => counterObserver.observe(counter));
+</script>
+
+<%- include('partials/footer') %>
