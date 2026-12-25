@@ -1,1 +1,8 @@
-// stores registered users
+[
+  {
+    "id": 1,
+    "name": "SUNNY KUMAR",
+    "email": "sunnykumar00802@gmail.com",
+    "password": "sunny@123"
+  }
+]

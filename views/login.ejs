@@ -1,0 +1,232 @@
+<%- include('partials/header', { title: 'Login' }) %>
+
+<main class="auth-page">
+
+    <div class="auth-card">
+
+        <div class="auth-head">
+            <div class="auth-icon">🔑</div>
+            <h1>Welcome back</h1>
+            <p>Login to borrow books and view your dashboard</p>
+        </div>
+
+        <!-- Success message (for example after signing up) -->
+        <% if (typeof success !== 'undefined' && success) { %>
+            <div class="alert alert-success"><%= success %></div>
+        <% } %>
+
+        <!-- Error message sent from the server (if any) -->
+        <% if (typeof error !== 'undefined' && error) { %>
+            <div class="alert alert-error"><%= error %></div>
+        <% } %>
+
+        <form action="/login" method="POST" id="loginForm" novalidate>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com"
+                       value="<%= typeof formData !== 'undefined' ? formData.email : '' %>" required>
+                <small class="error-text" id="emailError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-wrap">
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    <button type="button" class="toggle-pass" id="togglePass">Show</button>
+                </div>
+                <small class="error-text" id="passwordError"></small>
+            </div>
+
+            <button type="submit" class="btn btn-primary auth-btn">Login</button>
+
+        </form>
+
+        <p class="auth-switch">Don't have an account? <a href="/signup">Sign Up</a></p>
+
+    </div>
+
+</main>
+
+<!-- Internal CSS for this page -->
+<style>
+    .auth-page {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 50px 20px;
+        background: linear-gradient(135deg, #0f172a 0%, #312e81 60%, #4f46e5 100%);
+    }
+
+    .auth-card {
+        background: var(--white);
+        width: 100%;
+        max-width: 440px;
+        padding: 40px 36px;
+        border-radius: 18px;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .auth-head {
+        text-align: center;
+        margin-bottom: 26px;
+    }
+
+    .auth-icon {
+        width: 64px;
+        height: 64px;
+        line-height: 64px;
+        margin: 0 auto 12px;
+        font-size: 30px;
+        background: #eef2ff;
+        border-radius: 50%;
+    }
+
+    .auth-head h1 {
+        font-size: 26px;
+        color: var(--dark);
+    }
+
+    .auth-head p {
+        color: var(--muted);
+        font-size: 15px;
+    }
+
+    /* ---------- Form ---------- */
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--dark);
+        margin-bottom: 6px;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        font-size: 15px;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    .form-group input.invalid {
+        border-color: #ef4444;
+    }
+
+    .password-wrap {
+        position: relative;
+    }
+
+    .password-wrap input {
+        padding-right: 64px;
+    }
+
+    .toggle-pass {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: var(--primary);
+        font-weight: 600;
+        font-size: 13px;
+        cursor: pointer;
+    }
+
+    .error-text {
+        display: block;
+        color: #ef4444;
+        font-size: 13px;
+        margin-top: 4px;
+    }
+
+    /* ---------- Alerts and buttons ---------- */
+    .alert {
+        padding: 12px 16px;
+        border-radius: 10px;
+        margin-bottom: 18px;
+        font-size: 14px;
+    }
+
+    .alert-error {
+        background: #fee2e2;
+        color: #b91c1c;
+        border: 1px solid #fecaca;
+    }
+
+    .alert-success {
+        background: #dcfce7;
+        color: #15803d;
+        border: 1px solid #bbf7d0;
+    }
+
+    .auth-btn {
+        width: 100%;
+        margin-top: 6px;
+    }
+
+    .auth-switch {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+        color: var(--muted);
+    }
+
+    .auth-switch a {
+        color: var(--primary);
+        font-weight: 600;
+    }
+</style>
+
+<!-- Internal JS for this page -->
+<script>
+    const form = document.getElementById('loginForm');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const togglePass = document.getElementById('togglePass');
+
+    // 1. Show / hide password
+    togglePass.addEventListener('click', () => {
+        const isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        togglePass.textContent = isHidden ? 'Hide' : 'Show';
+    });
+
+    // 2. Helper to show or clear an error under a field
+    function setError(input, errorId, message) {
+        document.getElementById(errorId).textContent = message;
+        input.classList.toggle('invalid', message !== '');
+        return message === '';
+    }
+
+    // 3. Validate before sending to the server
+    form.addEventListener('submit', (event) => {
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        const okEmail = setError(emailInput, 'emailError',
+            !emailPattern.test(emailInput.value.trim()) ? 'Please enter a valid email.' : '');
+
+        const okPassword = setError(passwordInput, 'passwordError',
+            passwordInput.value === '' ? 'Please enter your password.' : '');
+
+        if (!(okEmail && okPassword)) {
+            event.preventDefault();   // stop the form from being sent
+        }
+    });
+
+    
+</script>
+
+<%- include('partials/footer') %>
