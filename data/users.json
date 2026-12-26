@@ -4,5 +4,47 @@
     "name": "SUNNY KUMAR",
     "email": "sunnykumar00802@gmail.com",
     "password": "sunny@123"
+  },
+  {
+    "id": 2,
+    "name": "manish kumar",
+    "email": "manish@gmail.com",
+    "password": "$2b$12$Pk39bUn6csoDoi//rdtjhu5m4BF1mqcPu0S7veZ5FUsRYjt8LhPSC"
+  },
+  {
+    "id": 3,
+    "name": "sahil yadav",
+    "email": "sahil@gmail.com",
+    "password": "$2b$12$BDuE/KIeacAd59L3gsxHreF4XVRM2RotFQY4K8mW6xaxuctr0cQ3."
+  },
+  {
+    "id": 4,
+    "name": "babby kumar",
+    "email": "babby@gmail.com",
+    "password": "$2b$12$95sxaBf02MBkdzYYz6iQkO8.AwaoYAacQN7MnwrFqXh7rNcEASS5S"
+  },
+  {
+    "id": 5,
+    "name": "SUNNY KUMAR",
+    "email": "sunny@gmail.com",
+    "password": "$2b$12$Lm56pp76cb39YEQ//z85Me7knn2KmwqegbX30b45FAzytg7LUdalC"
+  },
+  {
+    "id": 6,
+    "name": "rahul",
+    "email": "rahul@gmail.com",
+    "password": "$2b$12$iCgGQ.H5AzWcVvQOZQo.NuZUuQEjaHV4rCwhh/O4X28MrD3TW7o5S"
+  },
+  {
+    "id": 7,
+    "name": "aman",
+    "email": "aman@gmail.com",
+    "password": "$2b$12$Ns6MS2ur3yotx7tuVKeq/etbYnYFF2F5HbkcXzhFHKhGQv3n4IuGG"
+  },
+  {
+    "id": 8,
+    "name": "aditya kumar ",
+    "email": "aditya@gmail.com",
+    "password": "$2b$12$J8W5TM9nTB8AJ0OMtx9/Ie5nLp53X9vv0Yi3E4TpSsmriHOGCbE6K"
   }
 ]
